@@ -5,6 +5,10 @@ import java.util.Random;
 public class SimulationEngine {
     private List<Customer> customers;
     private int numCustomers = 100;
+    private double minArrival = 0.5;
+    private double maxArrival = 3.0;
+    private double minService = 1.0;
+    private double maxService = 4.0;
     private double totalWaitTime = 0;
     private double totalServiceTime = 0;
     private double totalSystemTime = 0;
@@ -14,15 +18,24 @@ public class SimulationEngine {
         customers = new ArrayList<>();
     }
 
+    public SimulationEngine(int numCustomers, double minArrival, double maxArrival, double minService, double maxService) {
+        this.customers = new ArrayList<>();
+        this.numCustomers = numCustomers;
+        this.minArrival = minArrival;
+        this.maxArrival = maxArrival;
+        this.minService = minService;
+        this.maxService = maxService;
+    }
+
     public void run() {
         Random rand = new Random();
         double currentArrivalTime = 0;
         double previousServiceEnd = 0;
 
         for (int i = 0; i < numCustomers; i++) {
-            // Generate distributions
-            double iat = 0.5 + (3.0 - 0.5) * rand.nextDouble();
-            double st = 1.0 + (4.0 - 1.0) * rand.nextDouble();
+            // Generate distributions using custom Uniform bounds
+            double iat = minArrival + (maxArrival - minArrival) * rand.nextDouble();
+            double st = minService + (maxService - minService) * rand.nextDouble();
             Customer c = new Customer(i + 1, iat, st);
             
             currentArrivalTime += iat;
